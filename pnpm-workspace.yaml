@@ -19,5 +19,3 @@ allowBuilds:
   dprint: false
   esbuild: false
   lefthook: true
-  sharp: false
-  workerd: true

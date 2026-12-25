@@ -21,11 +21,10 @@ pnpm start    # the finished build
 
 Copy `.env.example` to `.env`. Every value is optional and is built into the page.
 
-| Variable                                | What it does                                                                    |
-| --------------------------------------- | ------------------------------------------------------------------------------- |
-| `VITE_DOWNLOAD_URL`                     | Where Download leads. Without it, the button says that the download opens soon. |
-| `VITE_POSTHOG_KEY`, `VITE_POSTHOG_HOST` | Turn analytics on. Without both, PostHog never loads.                           |
-| `VITE_GOOGLE_SITE_VERIFICATION`         | The code of Search Console.                                                     |
+| Variable                                | What it does                                          |
+| --------------------------------------- | ----------------------------------------------------- |
+| `VITE_POSTHOG_KEY`, `VITE_POSTHOG_HOST` | Turn analytics on. Without both, PostHog never loads. |
+| `VITE_GOOGLE_SITE_VERIFICATION`         | The code of Search Console.                           |
 
 ## Analytics
 
@@ -40,11 +39,19 @@ Copy `.env.example` to `.env`. Every value is optional and is built into the pag
 | `src/site`     | Facts about the game and the site, structured data, scroll and clock |
 | `src/media`    | The films, and the evening that follows the scroll                   |
 | `src/sound`    | The sound of the lake, off until someone switches it on              |
-| `public/media` | Films in AV1 and H.264, stills in AVIF and JPEG, sounds              |
+| `public/media` | Stills in AVIF and JPEG, sounds                                      |
 
 ## Deploy
 
-`pnpm run deploy` builds and uploads the files to Cloudflare. [`wrangler.jsonc`](wrangler.jsonc) names the domain. The game itself is too large for this: it goes to an R2 bucket.
+Vercel builds every push to `main`. [`vercel.json`](vercel.json) holds its settings.
+
+The game and the films are too large for git. They live in an R2 bucket, at the address `files` in [`Site.ts`](src/site/Site.ts):
+
+```sh
+rclone copy films r2-portfolio:portfolio/alpenglow/films --s3-no-check-bucket --header-upload "Cache-Control: public, max-age=604800" -P
+```
+
+Give a changed film a new name, or purge its address in Cloudflare.
 
 ## Credits
 

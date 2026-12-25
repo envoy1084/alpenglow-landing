@@ -36,7 +36,10 @@ function Privacy() {
           and to estimate the country. If your browser sends Do Not Track or Global Privacy Control, nothing is sent at
           all.
         </p>
-        <p>Cloudflare delivers the pages and the download, and sees the requests your browser makes for them.</p>
+        <p>
+          Vercel delivers the pages, and Cloudflare the films and the download. Both see the requests your browser makes
+          for them.
+        </p>
       </SheetPart>
       <SheetPart title="Questions">
         <p>

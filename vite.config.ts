@@ -12,7 +12,7 @@ export default defineConfig({
     tanstackStart({
       pages: [
         ...["/", "/press", "/credits", "/privacy"].map((path) => ({ path })),
-        // Cloudflare shows this file for every address that leads nowhere.
+        // Vercel shows this file for every address that leads nowhere.
         { path: "/404", prerender: { outputPath: "/404.html" }, sitemap: { exclude: true } }
       ],
       prerender: { enabled: true, crawlLinks: false, failOnError: true },

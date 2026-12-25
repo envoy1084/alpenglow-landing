@@ -66,11 +66,10 @@ function Press() {
         <p>
           <a
             href={launchFilm.h264}
-            download="Alpenglow-film.mp4"
             onClick={follow(launchFilm.h264)}
             className="font-semibold underline underline-offset-4"
           >
-            Download the film
+            Open the film
           </a>, one minute, 1920 × 1080. The music was written for it.
         </p>
       </SheetPart>
