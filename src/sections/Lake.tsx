@@ -2,6 +2,7 @@ import { useState } from "react"
 import { track } from "../analytics/Analytics.ts"
 import { Picture } from "../components/Picture.tsx"
 import { type Place, places } from "../site/Places.ts"
+import { media } from "../site/Site.ts"
 
 const FIRST = places[1] ?? places[0]
 
@@ -36,7 +37,7 @@ export function Lake() {
       <div className="relative mt-[clamp(1.5rem,4vw,4rem)] max-sm:overflow-x-auto max-sm:pb-2 strip">
         <div className="relative w-full max-sm:w-[190vw]">
           <img
-            src="/media/lake-chart.svg"
+            src={media("lake-chart.svg")}
             alt="A contour chart of Lake Brienz and the mountains around it"
             width={1600}
             height={820}

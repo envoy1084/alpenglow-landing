@@ -12,7 +12,7 @@ import { QuestionList } from "../sections/QuestionList.tsx"
 import { WeatherView } from "../sections/WeatherView.tsx"
 import { Word } from "../sections/Word.tsx"
 import { pageHead } from "../site/PageHead.ts"
-import { site } from "../site/Site.ts"
+import { media, site } from "../site/Site.ts"
 import { structuredData } from "../site/StructuredData.ts"
 import { useArrivals } from "../site/useArrivals.ts"
 
@@ -29,8 +29,9 @@ export const Route = createFileRoute("/")({
           as: "image",
           type: "image/avif",
           media: "(min-aspect-ratio: 4/5)",
-          imageSrcSet:
-            "/media/stills/hero-wide-960.avif 960w, /media/stills/hero-wide-1600.avif 1600w, /media/stills/hero-wide-2560.avif 2560w",
+          imageSrcSet: [960, 1600, 2560].map((width) => `${media(`stills/hero-wide-${width}.avif`)} ${width}w`).join(
+            ", "
+          ),
           imageSizes: "100vw",
           fetchPriority: "high"
         }

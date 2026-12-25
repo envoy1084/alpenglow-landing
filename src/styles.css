@@ -111,14 +111,14 @@
 
 /* The title may only be drawn where there is sky. The mask is the skyline of the same shot. */
 @utility skyline {
-  mask-image: url("/media/skyline-wide.webp");
+  mask-image: url("./media/skyline/wide.webp");
   mask-size: 100% 100%;
   mask-repeat: no-repeat;
 }
 
 @media (max-aspect-ratio: 4/5) {
   .skyline {
-    mask-image: url("/media/skyline-tall.webp");
+    mask-image: url("./media/skyline/tall.webp");
   }
 }
 

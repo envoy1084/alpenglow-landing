@@ -5,7 +5,7 @@ import { launchFilm } from "../media/Clips.ts"
 import { Sheet, SheetPart } from "../sections/Sheet.tsx"
 import { pageHead } from "../site/PageHead.ts"
 import { release } from "../site/Release.ts"
-import { site } from "../site/Site.ts"
+import { media, site } from "../site/Site.ts"
 
 export const Route = createFileRoute("/press")({
   head: () =>
@@ -77,10 +77,10 @@ function Press() {
         <h2 id="pictures" className="text-[clamp(1.4rem,1.2rem+0.9vw,2rem)] leading-tight font-semibold">Pictures</h2>
         <ul className="mt-6 grid gap-[clamp(0.75rem,1.5vw,1.5rem)] sm:grid-cols-2">
           {PICTURES.map(({ alt, name }) => {
-            const file = `/media/stills/${name}-1600.jpg`
+            const file = media(`stills/${name}-1600.jpg`)
             return (
               <li key={name}>
-                <a href={file} download={`Alpenglow-${name}.jpg`} onClick={follow(file)} className="group block">
+                <a href={file} onClick={follow(file)} className="group block">
                   <Picture
                     name={name}
                     alt={alt}

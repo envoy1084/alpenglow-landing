@@ -1,13 +1,15 @@
 // The sound of the page: the game's own lake, recorded, and its theme. Nothing loads until a visitor switches it on.
 
+import { media } from "../site/Site.ts"
+
 export type Air = "day" | "rain" | "night"
 
 const FILES = {
-  day: "/media/sound/day.m4a",
-  rain: "/media/sound/rain.m4a",
-  night: "/media/sound/night.m4a",
-  theme: "/media/sound/theme.m4a",
-  paddle: "/media/sound/paddle.m4a"
+  day: media("sound/day.m4a"),
+  rain: media("sound/rain.m4a"),
+  night: media("sound/night.m4a"),
+  theme: media("sound/theme.m4a"),
+  paddle: media("sound/paddle.m4a")
 } as const
 
 type Track = keyof typeof FILES

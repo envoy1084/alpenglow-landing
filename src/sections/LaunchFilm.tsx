@@ -77,7 +77,7 @@ export function LaunchFilm() {
           <video ref={video} id={FILM} playsInline preload="none" className="absolute inset-0 size-full object-contain">
             <source src={launchFilm.av1} type="video/mp4; codecs=&quot;av01.0.09M.08, mp4a.40.2&quot;" />
             <source src={launchFilm.h264} type="video/mp4" />
-            <track kind="captions" src="/media/launch.vtt" srcLang="en" label="English" />
+            <track kind="captions" src="/launch.vtt" srcLang="en" label="English" />
           </video>
           <Picture
             name={launchFilm.poster}

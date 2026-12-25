@@ -306,6 +306,7 @@ $RECYCLE.BIN/
 .Trash-*
 .nfs*
 
-# ── Films ─────────────────────────────────────────────────────────────────────
+# ── Films, pictures and sounds ────────────────────────────────────────────────
 # They live in the R2 bucket. See README.md.
 /films/
+/media/

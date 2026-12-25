@@ -2,7 +2,7 @@
 import { launchFilm } from "../media/Clips.ts"
 import { questions } from "./Questions.ts"
 import { release } from "./Release.ts"
-import { absolute, site } from "./Site.ts"
+import { absolute, media, site } from "./Site.ts"
 
 const author = { "@type": "Person", "@id": `${site.author.url}/#person`, name: site.author.name, url: site.author.url }
 
@@ -25,7 +25,7 @@ export const structuredData = {
       name: site.name,
       url: absolute("/"),
       description: site.description,
-      image: [absolute("/media/og.jpg"), absolute("/media/stills/hero-wide-1600.jpg")],
+      image: [media("og.jpg"), media("stills/hero-wide-1600.jpg")],
       genre: ["Kayaking", "Simulation", "Exploration"],
       gamePlatform: "macOS",
       operatingSystem: "macOS 15 or later",
@@ -55,7 +55,7 @@ export const structuredData = {
       name: "Alpenglow: one day on Lake Brienz in one minute",
       description:
         "Boathouse doors open at dawn, a kayak crosses the lake through mist, sun and rain, and the stars come out. Everything is recorded in the game.",
-      thumbnailUrl: absolute(`/media/stills/${launchFilm.poster}-1600.jpg`),
+      thumbnailUrl: media(`stills/${launchFilm.poster}-1600.jpg`),
       contentUrl: launchFilm.h264,
       uploadDate: `${release.date}T12:00:00+01:00`,
       duration: "PT1M3S"

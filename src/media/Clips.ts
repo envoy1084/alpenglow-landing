@@ -1,4 +1,4 @@
-import { site } from "../site/Site.ts"
+import { media, site } from "../site/Site.ts"
 
 /** The films of the page. All of them are recorded in the game. */
 
@@ -51,4 +51,4 @@ const EVENING_FRAMES = 96
 
 /** The pictures of the evening, from the last sun to the stars. */
 export const eveningFrames = (form: "wide" | "tall"): ReadonlyArray<string> =>
-  Array.from({ length: EVENING_FRAMES }, (_, index) => `/media/evening/${form}-${String(index).padStart(3, "0")}.avif`)
+  Array.from({ length: EVENING_FRAMES }, (_, index) => media(`evening/${form}-${String(index).padStart(3, "0")}.avif`))

@@ -1,4 +1,4 @@
-import { absolute, site } from "./Site.ts"
+import { absolute, media, site } from "./Site.ts"
 
 interface PageHeadOptions {
   readonly path: string
@@ -17,7 +17,7 @@ export const pageHead = ({ description, path, title }: PageHeadOptions) => ({
     { property: "og:title", content: title },
     { property: "og:description", content: description },
     { property: "og:url", content: absolute(path) },
-    { property: "og:image", content: absolute("/media/og.jpg") },
+    { property: "og:image", content: media("og.jpg") },
     { property: "og:image:width", content: "1200" },
     { property: "og:image:height", content: "630" },
     {

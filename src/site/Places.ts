@@ -5,7 +5,7 @@ export interface Place {
   readonly name: string
   /** The place on the chart, from 0 to 1 across and down. */
   readonly at: readonly [across: number, down: number]
-  /** The name of its picture in `/media/stills`. */
+  /** The name of its picture in `media/stills`. */
   readonly picture: string
   readonly alt: string
   readonly about: string

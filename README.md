@@ -39,19 +39,19 @@ Copy `.env.example` to `.env`. Every value is optional and is built into the pag
 | `src/site`     | Facts about the game and the site, structured data, scroll and clock |
 | `src/media`    | The films, and the evening that follows the scroll                   |
 | `src/sound`    | The sound of the lake, off until someone switches it on              |
-| `public/media` | Stills in AVIF and JPEG, sounds                                      |
 
 ## Deploy
 
 Vercel builds every push to `main`. [`vercel.json`](vercel.json) holds its settings.
 
-The game and the films are too large for git. They live in an R2 bucket, at the address `files` in [`Site.ts`](src/site/Site.ts):
+The game, films, pictures and sounds are not in git. They live in an R2 bucket, at the address `files` in [`Site.ts`](src/site/Site.ts). The page reads sounds and the frames of the evening with `fetch`, so the bucket's CORS policy must name the site and `http://localhost:3000`.
 
 ```sh
 rclone copy films r2-portfolio:portfolio/alpenglow/films --s3-no-check-bucket --header-upload "Cache-Control: public, max-age=604800" -P
+rclone copy media r2-portfolio:portfolio/alpenglow/media --s3-no-check-bucket --header-upload "Cache-Control: public, max-age=604800" -P
 ```
 
-Give a changed film a new name, or purge its address in Cloudflare.
+Give a changed file a new name, or purge its address in Cloudflare.
 
 ## Credits
 
