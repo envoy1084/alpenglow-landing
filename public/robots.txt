@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alpenglow.envoy1084.xyz/sitemap.xml

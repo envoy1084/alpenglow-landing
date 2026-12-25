@@ -1,0 +1,17 @@
+# Alpenglow
+
+> Alpenglow is a free, quiet kayaking game for the Mac. It takes place on Lake Brienz in the Bernese Oberland, Switzerland, built from open survey data of swisstopo. It is a personal project by Vedant Chainani and is not for sale.
+
+- Needs: a Mac with Apple silicon, macOS 15 or later, 16 GB of memory, 5 GB of free disk space
+- Price: free, with no ads, accounts, purchases or tracking in the game
+- Play: single player, with keyboard, mouse or a game controller
+- What you do: paddle a sea kayak for a day with Lena, who knows the lake and its stories, or pick a place, an hour and the weather and go alone
+- Engine: its own, written in Swift and Metal
+
+## Pages
+
+- [Home](https://alpenglow.envoy1084.xyz/): the game, the film, questions and the download
+- [Press](https://alpenglow.envoy1084.xyz/press): facts, pictures and the film
+- [Credits](https://alpenglow.envoy1084.xyz/credits): data and materials
+- [Privacy](https://alpenglow.envoy1084.xyz/privacy): what the game and the site collect
+- [Source code](https://github.com/envoy1084/alpenglow)
