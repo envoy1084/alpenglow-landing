@@ -1,0 +1,56 @@
+{
+  "name": "alpenglow-landing",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The website of Alpenglow, a kayaking game for the Mac on a real Swiss lake.",
+  "type": "module",
+  "packageManager": "pnpm@12.18.0",
+  "scripts": {
+    "build": "vite build",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build",
+    "deploy": "pnpm build && wrangler deploy",
+    "dev": "vite dev --port 3000",
+    "format": "dprint fmt",
+    "format:check": "dprint check",
+    "lint": "oxlint --deny-warnings",
+    "lint:fix": "oxlint --fix",
+    "prepare": "lefthook install && effect-tsgo patch",
+    "start": "vite preview --port 3000",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@tanstack/react-router": "1.171.0",
+    "@tanstack/react-start": "1.170.1",
+    "effect": "4.2.1",
+    "motion": "15.0.1",
+    "posthog-js": "1.467.13",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "@commitlint/types": "21.3.0",
+    "@effect-kit/oxc": "0.1.0",
+    "@effect/tsgo": "0.76.2",
+    "@effect/vitest": "4.2.1",
+    "@interfere/landmines": "0.4.0",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "dprint": "0.66.3",
+    "lefthook": "2.3.2",
+    "oxlint": "1.97.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.0.2",
+    "vite": "8.4.2",
+    "vitest": "5.1.2",
+    "wrangler": "4.177.0"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  }
+}

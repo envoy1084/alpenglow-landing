@@ -1,0 +1,34 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oxc-project/oxc/main/npm/oxlint/configuration_schema.json",
+  "extends": [
+    "./node_modules/@effect-kit/oxc/oxlintrc.json",
+    "./node_modules/@interfere/landmines/configs/recommended.json"
+  ],
+  "jsPlugins": ["@effect-kit/oxc/oxlint"],
+  "plugins": ["react", "jsx-a11y"],
+  "ignorePatterns": ["dist", ".output/**", "research/**", "**/routeTree.gen.ts"],
+  "rules": {
+    "react/react-in-jsx-scope": "off",
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "error",
+    "import/no-unassigned-import": ["error", { "allow": ["**/*.css"] }],
+    "effect/no-import-from-barrel-package": [
+      "error",
+      {
+        "checkPatterns": ["^effect$"],
+        "checkRelativeIndexImports": true
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["test/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          { "paths": [{ "name": "vitest", "message": "Import from @effect/vitest instead." }] }
+        ]
+      }
+    }
+  ]
+}

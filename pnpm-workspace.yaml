@@ -1,0 +1,23 @@
+engineStrict: true
+# Exact versions when adding dependencies.
+savePrefix: ""
+# Scripts refuse to run on an install that no longer matches the lockfile.
+verifyDepsBeforeRun: error
+
+# A release must be a day old before it installs, so a compromised version is likely caught first.
+minimumReleaseAge: 1440
+# Effect ships the language service, test helpers and runtime together: take their releases at once.
+minimumReleaseAgeExclude:
+  - effect
+  - "@effect/*"
+  - "@effect-kit/*"
+
+# Dependency install scripts are denied unless listed as true.
+allowBuilds:
+  # posthog-js pulls core-js, whose script only prints a funding message.
+  core-js: false
+  dprint: false
+  esbuild: false
+  lefthook: true
+  sharp: false
+  workerd: true
