@@ -235,23 +235,42 @@ details.question summary::-webkit-details-marker {
   display: none;
 }
 
-dialog.film {
-  opacity: 0;
-  transition: opacity 0.45s var(--ease-water), overlay 0.45s allow-discrete, display 0.45s allow-discrete;
+/* The line of the film: as thin as a wake, with a wide band around it to hold. */
+.film-line {
+  appearance: none;
+  height: 1.5rem;
+  background: none;
+  cursor: pointer;
+  touch-action: none;
 }
 
-dialog.film[open] {
-  opacity: 1;
+.film-line::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--color-snow) var(--played, 0%), rgb(251 246 238 / 0.3) var(--played, 0%));
 }
 
-@starting-style {
-  dialog.film[open] {
-    opacity: 0;
-  }
+.film-line::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--color-snow) var(--played, 0%), rgb(251 246 238 / 0.3) var(--played, 0%));
 }
 
-dialog.film::backdrop {
-  background: rgb(3 7 12 / 0.96);
+.film-line::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  border-radius: 999px;
+  background: var(--color-snow);
+}
+
+.film-line::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-snow);
 }
 
 .strip {
@@ -280,8 +299,7 @@ dialog.film::backdrop {
     transition: none;
   }
 
-  details.question::details-content,
-  dialog.film {
+  details.question::details-content {
     transition: none;
   }
 }

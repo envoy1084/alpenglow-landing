@@ -39,7 +39,7 @@ export const structuredData = {
       fileSize: release.size,
       inLanguage: "en",
       isAccessibleForFree: true,
-      ...(release.downloadUrl === undefined ? {} : { downloadUrl: release.downloadUrl }),
+      downloadUrl: release.downloadUrl,
       author: { "@id": author["@id"] },
       contentLocation: {
         "@type": "Place",
@@ -56,7 +56,7 @@ export const structuredData = {
       description:
         "Boathouse doors open at dawn, a kayak crosses the lake through mist, sun and rain, and the stars come out. Everything is recorded in the game.",
       thumbnailUrl: absolute(`/media/stills/${launchFilm.poster}-1600.jpg`),
-      contentUrl: absolute(launchFilm.h264),
+      contentUrl: launchFilm.h264,
       uploadDate: `${release.date}T12:00:00+01:00`,
       duration: "PT1M3S"
     },

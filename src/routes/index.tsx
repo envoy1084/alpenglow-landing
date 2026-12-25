@@ -4,7 +4,7 @@ import { Ease } from "../sections/Ease.tsx"
 import { Evening } from "../sections/Evening.tsx"
 import { Header } from "../sections/Header.tsx"
 import { Lake } from "../sections/Lake.tsx"
-import { FilmDialog, LaunchFilm } from "../sections/LaunchFilm.tsx"
+import { LaunchFilm } from "../sections/LaunchFilm.tsx"
 import { Lena } from "../sections/Lena.tsx"
 import { Opening } from "../sections/Opening.tsx"
 import { Paddle } from "../sections/Paddle.tsx"
@@ -23,6 +23,7 @@ export const Route = createFileRoute("/")({
       meta,
       links: [
         ...links,
+        { rel: "preconnect", href: new URL(site.files).origin },
         {
           rel: "preload",
           as: "image",
@@ -61,7 +62,6 @@ function Home() {
         <QuestionList />
         <Evening />
       </main>
-      <FilmDialog />
     </>
   )
 }

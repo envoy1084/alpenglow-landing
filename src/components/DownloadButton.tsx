@@ -21,20 +21,15 @@ const SHAPES = {
  */
 export function DownloadButton({ from, size = "large" }: DownloadButtonProps) {
   const [note, setNote] = useState("")
-  const isOnline = release.downloadUrl !== undefined
 
   const press = async (event: { preventDefault: () => void }) => {
     const system = thisSystem()
-    track({ _tag: "download_pressed", from, system, version: release.version, is_online: isOnline })
-    if (system === "mac" && isOnline) {
+    track({ _tag: "download_pressed", from, system, version: release.version })
+    if (system === "mac") {
       setNote("Your download has started. It is 3.2 GB, so give it a few minutes.")
       return
     }
     event.preventDefault()
-    if (system === "mac") {
-      setNote("The download opens in a few days. Thank you for waiting.")
-      return
-    }
     const canShare = system === "phone" && "share" in navigator
     try {
       if (canShare) await navigator.share({ title: site.name, url: site.url })
@@ -52,7 +47,7 @@ export function DownloadButton({ from, size = "large" }: DownloadButtonProps) {
   return (
     <span className="relative inline-flex">
       <a
-        href={release.downloadUrl ?? "/#download"}
+        href={release.downloadUrl}
         onClick={press}
         className={`inline-flex items-center justify-center rounded-full bg-snow font-bold whitespace-nowrap text-night transition-[background-color,scale] duration-200 hover:bg-white active:scale-[0.97] ${
           SHAPES[size]

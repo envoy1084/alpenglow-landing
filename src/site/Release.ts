@@ -1,12 +1,13 @@
+import { site } from "./Site.ts"
+
 /** The version of the game that the site offers, and what it needs. */
 
-const address = import.meta.env["VITE_DOWNLOAD_URL"]
+const VERSION = "1.0.0"
 
 export const release = {
-  version: "1.0.0",
+  version: VERSION,
   date: "2026-12-26",
-  /** `undefined` until the file is online. The download button then says so. */
-  downloadUrl: typeof address === "string" && address.trim() !== "" ? address.trim() : undefined,
+  downloadUrl: `${site.files}/Alpenglow-${VERSION}.dmg`,
   size: "3.2 GB",
   needs: [
     { label: "Mac", value: "Apple silicon (M1 or later)" },

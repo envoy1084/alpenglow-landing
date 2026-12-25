@@ -1,3 +1,5 @@
+import { site } from "../site/Site.ts"
+
 /** The films of the page. All of them are recorded in the game. */
 
 /** One film in two forms: AV1 for browsers that read it, H.264 for the rest. */
@@ -13,7 +15,10 @@ export interface Clip {
   readonly tall?: Film
 }
 
-const film = (name: string): Film => ({ av1: `/media/${name}.av1.mp4`, h264: `/media/${name}.h264.mp4` })
+const film = (name: string): Film => ({
+  av1: `${site.files}/films/${name}.av1.mp4`,
+  h264: `${site.files}/films/${name}.h264.mp4`
+})
 
 const clip = (name: string): Clip => ({ still: name, wide: film(name) })
 
@@ -25,7 +30,6 @@ const upright = (name: string): UprightClip => ({ still: name, wide: film(`${nam
 
 export const clips = {
   hero: upright("hero"),
-  gold: clip("gold"),
   night: upright("night"),
   seat: clip("seat"),
   lena: clip("lena"),

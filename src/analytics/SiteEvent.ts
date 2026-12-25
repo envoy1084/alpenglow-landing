@@ -93,19 +93,17 @@ const Count = Schema.Int.check(Schema.isGreaterThanOrEqualTo(0))
  * @since 0.0.0
  */
 export const SiteEvent = Schema.Union([
-  /** Someone pressed Download. `is_online` tells a real download from a press before the file is up. */
+  /** Someone pressed Download. */
   Schema.TaggedStruct("download_pressed", {
     from: Placement,
     system: System,
-    version: Schema.String,
-    is_online: Schema.Boolean
+    version: Schema.String
   }),
   /** Someone without a Mac at hand sent themselves the link. */
   Schema.TaggedStruct("link_shared", { from: Placement, system: System, via: Schema.Literals(["share", "copy"]) }),
   Schema.TaggedStruct("section_viewed", { section: Section, position: Count }),
-  Schema.TaggedStruct("film_opened", { from: Placement }),
+  Schema.TaggedStruct("film_started", { from: Placement }),
   Schema.TaggedStruct("film_progressed", { percent: Schema.Literals([25, 50, 75, 100]) }),
-  Schema.TaggedStruct("film_closed", { seconds: Count }),
   /** Sent once, when someone leaves the paddle or has taken ten strokes. */
   Schema.TaggedStruct("paddled", { strokes: Count, with: Schema.Literals(["key", "pointer"]) }),
   Schema.TaggedStruct("place_chosen", { place: Schema.String }),
